@@ -1,0 +1,25 @@
+# The cover cell must still show the sample after Settings and after Files.
+# Logical portrait taps. Settings is the right third of the bottom bar.
+screenshot a-shelf.png
+
+tap 360 772
+wait 400
+press back
+wait 800
+screenshot a-shelf-from-settings.png
+
+# History -> Device -> Files door -> SD card, then Back the same way to the shelf.
+tap 40 28
+press confirm
+press confirm
+press down
+press confirm
+wait 600
+press back
+wait 800
+press back
+press back
+press back
+wait 400
+screenshot a-shelf-from-files.png
+quit

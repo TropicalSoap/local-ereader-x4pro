@@ -1,0 +1,19 @@
+# Reach 100% on a book while logging a reading day (streak 1D), then go home.
+# The carousel home telemetry strip must show book, finished, and streak counts without truncating.
+wait 2000
+press confirm
+wait 1500
+press right
+wait 600
+press right
+wait 600
+press right
+wait 600
+press right
+wait 600
+press right
+wait 600
+press back
+wait 1000
+screenshot cs-home.png
+quit

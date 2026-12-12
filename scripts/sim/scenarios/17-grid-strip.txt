@@ -1,0 +1,14 @@
+# Grid home with the top status strip (G1): shows the telemetry strip at y=64..91,
+# moves covers down to y=96, and keeps the Now reading panel intact.
+idle 2500
+screenshot gs-home.png
+press confirm
+idle 1500
+press right
+idle 600
+press right
+idle 600
+press back
+idle 2000
+screenshot gs-home-progress.png
+quit

@@ -1,0 +1,4 @@
+add_executable(WatchdogFeedBudgetTest WatchdogFeedBudgetTest.cpp)
+target_link_libraries(WatchdogFeedBudgetTest PRIVATE crosspoint_test_common GTest::gtest_main)
+target_include_directories(WatchdogFeedBudgetTest PRIVATE ${REPO_ROOT}/src)
+gtest_discover_tests(WatchdogFeedBudgetTest)

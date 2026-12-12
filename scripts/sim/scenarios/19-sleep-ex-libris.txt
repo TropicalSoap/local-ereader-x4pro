@@ -1,0 +1,12 @@
+# Open Frankenstein (first book in 11-grid.books), turn two pages, sleep -> S2 Ex Libris card.
+wait 2000
+press confirm
+wait 1500
+press right
+wait 600
+press right
+wait 600
+hold power 2000
+idle 500
+screenshot sleep-ex-libris.png
+quit

@@ -1,0 +1,60 @@
+# Cover grid, logical portrait taps (480x800).
+# Settings is the right third of the bottom bar. Confirm on the tab bar steps
+# Display -> Reader -> Controls -> System. A short Right walks rows and
+# would open Sleep Screen; do not use it here. Back on the tab bar goes home.
+# History is the left half of the header. The battery side of that bar is
+# not a control. Files door row 0 is Recent; Down then Confirm is the SD
+# card, and the next Confirm enters Books/.
+
+screenshot 01-shelf.png
+
+tap 360 772
+wait 400
+screenshot 01-settings-display.png
+# Settings opens with the first row selected. Up focuses the tabs;
+# Confirm on the tab bar still steps Display, Reader, Controls, System.
+press up
+wait 200
+press confirm
+wait 300
+screenshot 01-settings-reader.png
+press confirm
+wait 300
+screenshot 01-settings-controls.png
+press confirm
+wait 300
+screenshot 01-settings-system.png
+press back
+wait 800
+screenshot 01-shelf-from-settings.png
+
+tap 40 28
+wait 300
+screenshot 01-history.png
+press confirm
+wait 300
+screenshot 01-device.png
+press confirm
+wait 300
+screenshot 01-files.png
+press down
+wait 200
+press confirm
+wait 500
+screenshot 01-sd-root.png
+press confirm
+wait 400
+screenshot 01-books.png
+press confirm
+wait 1200
+screenshot 01-reader.png
+press right
+wait 700
+screenshot 01-reader-page2.png
+press right
+wait 700
+screenshot 01-reader-page3.png
+press back
+wait 800
+screenshot 01-shelf-after.png
+quit

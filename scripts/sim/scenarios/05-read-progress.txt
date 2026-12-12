@@ -1,0 +1,23 @@
+# Open the sample, turn two pages, return. The info bar must show a meter
+# under the author, and the cover cell must still be there.
+screenshot b-shelf.png
+
+tap 40 28
+press confirm
+press confirm
+press down
+press confirm
+wait 500
+press confirm
+wait 400
+press confirm
+wait 1200
+press right
+wait 700
+press right
+wait 700
+screenshot b-reader-page3.png
+press back
+wait 800
+screenshot b-shelf-after-read.png
+quit

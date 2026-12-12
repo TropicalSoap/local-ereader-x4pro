@@ -1,0 +1,4 @@
+add_executable(HighlightHitTest HighlightHitTest.cpp)
+target_include_directories(HighlightHitTest PRIVATE ${REPO_ROOT}/src)
+target_link_libraries(HighlightHitTest PRIVATE crosspoint_test_common GTest::gtest_main)
+gtest_discover_tests(HighlightHitTest)

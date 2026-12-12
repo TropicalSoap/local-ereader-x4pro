@@ -1,0 +1,96 @@
+#pragma once
+
+#include "components/themes/lyra/LyraTheme.h"
+
+class GfxRenderer;
+
+namespace OrbitMetrics {
+constexpr ThemeMetrics values = {.batteryWidth = 16,
+                                 .batteryHeight = 12,
+                                 .topPadding = 0,
+                                 .batteryBarHeight = 40,
+                                 .headerHeight = 56,
+                                 .verticalSpacing = 16,
+                                 .previewPadding = 12,
+                                 .previewHeightPercent = 30,
+                                 .contentSidePadding = 20,
+                                 .listRowHeight = 56,
+                                 .listWithSubtitleRowHeight = 72,
+                                 .listRowGap = 0,
+                                 .listRowRadius = 0,
+                                 .listInset = 20,
+                                 .listSidePadding = 8,
+                                 .listSelectionStyle = 0,  // invert fill
+                                 .listScrollWidth = 3,
+                                 .listScrollSide = 0,
+                                 .listTitleBold = true,
+                                 .headerSidePadding = 18,
+                                 .headerUnderlineSize = 2,
+                                 .headerTitleAlign = 0,
+                                 .headerBatterySide = 0,
+                                 .headerBatteryDetached = true,
+                                 .menuRowHeight = 56,
+                                 .menuSpacing = 6,
+                                 .tabSpacing = 6,
+                                 .tabBarHeight = 40,
+                                 .tabPillFullSlot = true,
+                                 .scrollBarWidth = 3,
+                                 .scrollBarRightOffset = 5,
+                                 .homeTopPadding = 56,
+                                 .homeCoverHeight = 210,
+                                 .homeCoverTileHeight = 226,
+                                 .homeRecentBooksCount = 1,
+                                 .homeContinueReadingInMenu = false,
+                                 .homeMenuTopOffset = 12,
+                                 .homeHeatmapHeight = 90,
+                                 .homeHabitsLabelHeight = 0,
+                                 .buttonHintsHeight = 40,
+                                 .sideButtonHintsWidth = 30,
+                                 .progressBarHeight = 16,
+                                 .progressBarMarginTop = 1,
+                                 .statusBarHorizontalMargin = 5,
+                                 .statusBarVerticalMargin = 19,
+                                 .keyboardKeyHeight = 48,
+                                 .keyboardKeySpacing = 0,
+                                 .keyboardCenteredText = false,
+                                 .keyboardVerticalOffset = -7,
+                                 .keyboardTextFieldWidthPercent = 85,
+                                 .keyboardWidthPercent = 94,
+                                 .popupTopOffsetRatio = 0.165f,
+                                 .popupMarginX = 16,
+                                 .popupMarginY = 12,
+                                 .popupFrameThickness = 2,
+                                 .popupCornerRadius = 2,
+                                 .popupTextBold = false,
+                                 .popupTextInverted = false,
+                                 .popupTextBaselineOffsetY = -2,
+                                 .popupProgressBarHeight = 4,
+                                 .popupProgressDrawOutline = true,
+                                 .popupProgressClampPercent = false,
+                                 .popupProgressFillInverted = false,
+                                 .popupProgressOutlineInverted = false,
+                                 .optionPopupItemSpacing = 8,
+                                 .optionPopupInnerPadding = 20,
+                                 .optionPopupSelectionVPadding = 12,
+                                 .optionPopupDialogSideMargin = 20,
+                                 .textFieldHorizontalPadding = 6,
+                                 .textFieldNormalThickness = 2,
+                                 .textFieldCursorThickness = 3,
+                                 .textFieldLineEndOffset = 0,
+                                 .controlRadius = 2,
+                                 .sheetRadius = 2,
+                                 .capsuleRadius = 2};
+}
+
+class OrbitTheme : public LyraTheme {
+ public:
+  void fillBatteryIcon(const GfxRenderer& renderer, Rect rect, uint16_t percentage) const override;
+  void drawSubHeader(const GfxRenderer& renderer, Rect rect, const char* label,
+                     const char* rightLabel = nullptr) const override;
+  void drawButtonMenu(GfxRenderer& renderer, Rect rect, int buttonCount, int selectedIndex,
+                      const std::function<std::string(int index)>& buttonLabel,
+                      const std::function<UIIcon(int index)>& rowIcon) const override;
+  void drawRecentBookCover(GfxRenderer& renderer, Rect rect, const std::vector<RecentBook>& recentBooks,
+                           const int selectorIndex, bool& coverRendered, bool& coverBufferStored, bool& bufferRestored,
+                           std::function<bool()> storeCoverBuffer) const override;
+};

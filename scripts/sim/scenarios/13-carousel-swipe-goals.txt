@@ -1,0 +1,49 @@
+# Carousel swipe, Goals in the action bar, and no ruler notches.
+# Default Aurelius home (carousel). Twelve-book card from 13-carousel-swipe-goals.books.
+# Left swipe advances one book; a long swipe may skip more than one.
+# Settings stays the right third of the bar (tap 360 772). Goals is the middle third.
+
+idle 2000
+screenshot 13-home.png
+
+# One-book left swipe across the cover stage (120 px, under the fling threshold).
+swipe 300 400 180 400
+idle 800
+screenshot 13-after-swipe.png
+
+# Long left swipe from the same stage (420 px) should skip more than one book.
+swipe 440 400 20 400
+idle 800
+screenshot 13-after-fling.png
+
+# Middle third of the action bar opens Goals.
+tap 240 772
+idle 800
+screenshot 13-goals.png
+
+press back
+idle 800
+screenshot 13-home-from-goals.png
+
+# Right third still opens Settings; left third still opens Files.
+tap 360 772
+idle 800
+screenshot 13-settings.png
+press back
+idle 800
+tap 80 772
+idle 800
+screenshot 13-files.png
+press back
+idle 800
+
+# Hold-to-scroll should advance more than one book.
+hold right 2500
+idle 800
+screenshot 13-after-hold.png
+
+# Reader chrome should also be notch-free.
+press confirm
+idle 1500
+screenshot 13-reader.png
+quit

@@ -1,0 +1,13 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Official CrossPoint (upstream)
+    url: https://github.com/crosspoint-reader/crosspoint-reader
+    about: >
+      This repo is the X4 Pro fork. General CrossPoint bugs, devices other than
+      the Pro, and upstream feature ideas belong on the official project.
+  - name: Fork status and work list
+    url: https://github.com/TropicalSoap/local-ereader-x4pro/blob/main/MASTER_PLAN.md
+    about: What this fork is trying to prove, and what already shipped.
+  - name: Security report
+    url: https://github.com/TropicalSoap/local-ereader-x4pro/blob/main/SECURITY.md
+    about: Do not file vulnerabilities as public issues.

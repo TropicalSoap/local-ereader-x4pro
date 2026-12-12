@@ -1,0 +1,30 @@
+# Open dracula.epub from shelf, turn to end of book -> E2 STAMP screen with next book pride.epub.
+# Check focus move (NextBook -> Library -> Goals), Back to last page, then back to stamp and open Goals.
+wait 2000
+press confirm
+wait 1200
+press right
+wait 800
+press right
+wait 800
+screenshot eob-stamp.png
+press right
+wait 300
+screenshot eob-stamp-library.png
+press right
+wait 300
+screenshot eob-stamp-goals.png
+press back
+wait 700
+screenshot eob-lastpage.png
+press right
+wait 700
+screenshot eob-stamp-back.png
+press right
+wait 300
+press right
+wait 300
+press confirm
+wait 800
+screenshot eob-opened-goals.png
+quit

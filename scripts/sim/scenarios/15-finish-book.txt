@@ -1,0 +1,25 @@
+# Read the sample to the E2 stamp end-of-book screen, then Confirm to go home.
+# This scenario uses a one-book shelf, so the stamp has no next-book card and
+# Confirm activates the default LIBRARY target. Home must count the book as
+# finished (100%), not reset it to 0%.
+wait 2000
+press confirm
+wait 1500
+press right
+wait 600
+press right
+wait 600
+press right
+wait 600
+press right
+wait 600
+press right
+wait 600
+screenshot fb-last-page.png
+press right
+wait 800
+screenshot fb-end.png
+press confirm
+wait 1000
+screenshot fb-home.png
+quit

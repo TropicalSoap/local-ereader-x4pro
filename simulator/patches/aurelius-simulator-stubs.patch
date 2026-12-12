@@ -1,0 +1,102 @@
+diff --git a/src/Arduino.h b/src/Arduino.h
+index 6f82e8d..9fcc418 100644
+--- a/src/Arduino.h
++++ b/src/Arduino.h
+@@ -36,6 +36,14 @@ inline void delay(unsigned long ms) {
+ }
+ inline void yield() { std::this_thread::yield(); }
+ 
++// ESP32 Arduino loop-task watchdog. The host build has no hardware watchdog.
++inline void feedLoopWDT() {}
++inline void enableLoopWDT() {}
++inline void disableLoopWDT() {}
++
++// esp_system.h on device. main.cpp logs the reset reason at boot.
++inline int esp_reset_reason() { return 1; }
++
+ // Native builds have no GPIO pins. Treat every input as released, matching the
+ // idle pull-up state used by the button diagnostics in firmware startup.
+ inline int digitalRead(int /*pin*/) { return 1; }
+diff --git a/src/HalClock.cpp b/src/HalClock.cpp
+index c7a83e7..821a3c9 100644
+--- a/src/HalClock.cpp
++++ b/src/HalClock.cpp
+@@ -62,6 +62,15 @@ bool HalClock::getDateTime(uint16_t &year, uint8_t &month, uint8_t &day,
+   return true;
+ }
+ 
++bool HalClock::getDate(uint16_t &year, uint8_t &month, uint8_t &day,
++                       uint8_t) const {
++  uint8_t hour = 0;
++  uint8_t minute = 0;
++  if (!getDateTime(year, month, day, hour, minute))
++    return false;
++  return year >= 2024 && year <= 2099;
++}
++
+ bool HalClock::formatTime(char *buf, size_t bufSize, bool use12Hour) const {
+   if (bufSize < (use12Hour ? 9u : 6u))
+     return false;
+diff --git a/src/HalClock.h b/src/HalClock.h
+index 638cffc..aaff089 100644
+--- a/src/HalClock.h
++++ b/src/HalClock.h
+@@ -18,6 +18,10 @@ class HalClock {
+   void setTimezone(const char *posixTz);
+   bool localTime(struct tm &out) const;
+   bool getTime(uint8_t& hour, uint8_t& minute) const;
++  // Aurelius: local Y-M-D. The quarter-hour bias is legacy and unused;
++  // POSIX TZ already produced local time. False when the year is outside 2024-2099.
++  bool getDate(uint16_t& year, uint8_t& month, uint8_t& day,
++               uint8_t utcOffsetQuarterHoursBiased = 48) const;
+   bool getDateTime(uint16_t& year, uint8_t& month, uint8_t& day, uint8_t& hour, uint8_t& minute) const;
+   bool formatTime(char *buf, size_t bufSize, bool use12Hour = false) const;
+   bool formatTime(char* buf, size_t bufSize,
+diff --git a/src/HalDisplay.cpp b/src/HalDisplay.cpp
+index 198d31c..50004bb 100644
+--- a/src/HalDisplay.cpp
++++ b/src/HalDisplay.cpp
+@@ -336,6 +336,7 @@ void HalDisplay::begin() {
+   window = SDL_CreateWindow(WINDOW_TITLE, SDL_WINDOWPOS_UNDEFINED,
+                             SDL_WINDOWPOS_UNDEFINED, winW, winH,
+                             SDL_WINDOW_SHOWN | SDL_WINDOW_ALLOW_HIGHDPI);
++  std::cout << WINDOW_TITLE << std::endl;
+   sdl_renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+ 
+   // Keep all rendering logic in logical (winW×winH) coordinates; SDL maps to
+diff --git a/src/HalSystem.cpp b/src/HalSystem.cpp
+index 5a39345..5706ea3 100644
+--- a/src/HalSystem.cpp
++++ b/src/HalSystem.cpp
+@@ -3,6 +3,7 @@
+ void HalSystem::begin() {}
+ void HalSystem::restart() { exit(0); }
+ void HalSystem::checkPanic() {}
++void HalSystem::dumpCrashReport() {}
+ void HalSystem::clearPanic() {}
+ std::string HalSystem::getPanicInfo(bool full) { return {}; }
+ bool HalSystem::isRebootFromPanic() { return false; }
+diff --git a/src/HalSystem.h b/src/HalSystem.h
+index 3037826..1163ef0 100644
+--- a/src/HalSystem.h
++++ b/src/HalSystem.h
+@@ -14,6 +14,7 @@ void restart();
+ 
+ // Dump panic info to SD card if necessary
+ void checkPanic();
++void dumpCrashReport();
+ void clearPanic();
+ 
+ std::string getPanicInfo(bool full = false);
+diff --git a/src/WString.h b/src/WString.h
+index 004e5ca..3cf04a8 100644
+--- a/src/WString.h
++++ b/src/WString.h
+@@ -110,6 +110,7 @@ public:
+     replace(find.s.c_str(), replaceWith.s.c_str());
+   }
+   bool isEmpty() const { return s.empty(); }
++  void reserve(size_t n) { s.reserve(n); }
+   size_t length() const { return s.length(); }
+   const char *c_str() const { return s.c_str(); }
+   bool operator==(const char *other) const { return s == (other ? other : ""); }

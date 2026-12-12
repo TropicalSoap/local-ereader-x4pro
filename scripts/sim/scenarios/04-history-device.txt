@@ -1,0 +1,10 @@
+# History header and an unselected Device row must keep a gap
+# between the title line and the line under it.
+# History is the left half of the shelf header.
+tap 40 28
+wait 300
+screenshot d-history.png
+press confirm
+wait 300
+screenshot c-device.png
+quit

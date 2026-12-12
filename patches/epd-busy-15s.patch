@@ -1,0 +1,14 @@
+diff --git a/libs/display/FreeInkDisplay/src/bus/EpdBus.cpp b/libs/display/FreeInkDisplay/src/bus/EpdBus.cpp
+index 47dad4b..d124407 100644
+--- a/libs/display/FreeInkDisplay/src/bus/EpdBus.cpp
++++ b/libs/display/FreeInkDisplay/src/bus/EpdBus.cpp
+@@ -281,6 +281,9 @@ void EpdBus::waitBusy(BusyPolarity p, const char* tag) {
+           _busyWaitBeginHook();
+         }
+       }
++      // A stuck BUSY line used to sit here until the loop-task watchdog reset
++      // the board. 15 s is past any refresh this panel has measured.
++      if (millis() - start > 15000) break;
+     }
+   } else {  // X3TwoPhase: wait for the LOW edge, then wait back to HIGH
+     while (digitalRead(_pins.busy) == HIGH) {

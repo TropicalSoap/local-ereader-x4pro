@@ -1,0 +1,21 @@
+{
+  "days": [],
+  "goals": [
+    {
+      "path": "/pride-and-prejudice-sample.epub",
+      "title": "Pride and Prejudice (sample)",
+      "due": 20301231,
+      "created": 20261001,
+      "start": 0,
+      "last": 0,
+      "pagesLeft": 180,
+      "hasPages": true,
+      "quotaHit": 0,
+      "done": false,
+      "leftAtStart": 180,
+      "needAtStart": 4,
+      "dayStart": 20261001,
+      "turnsDone": 0
+    }
+  ]
+}

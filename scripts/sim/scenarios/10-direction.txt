@@ -1,0 +1,4 @@
+# The cover grid is the home. Direction A taps no longer match this shelf.
+wait 400
+screenshot 10-shelf.png
+quit

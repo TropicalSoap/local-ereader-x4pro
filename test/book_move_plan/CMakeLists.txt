@@ -1,0 +1,4 @@
+add_executable(BookMovePlanTest BookMovePlanTest.cpp)
+target_link_libraries(BookMovePlanTest PRIVATE crosspoint_test_common GTest::gtest_main)
+target_include_directories(BookMovePlanTest PRIVATE ${REPO_ROOT}/src)
+gtest_discover_tests(BookMovePlanTest)

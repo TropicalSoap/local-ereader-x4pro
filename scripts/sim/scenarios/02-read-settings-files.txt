@@ -1,0 +1,57 @@
+# Same cover-grid path as 01, on a fresh card. Logical portrait taps.
+# Confirm steps the settings tabs. Short Right would open Sleep Screen.
+# History is the left half of the header (tap 40 28). Files door row 0 is
+# Recent; Down selects SD card.
+
+screenshot 02-shelf.png
+
+tap 360 772
+wait 400
+screenshot 02-settings-display.png
+# Settings opens with the first row selected. Up focuses the tabs;
+# Confirm on the tab bar still steps Display, Reader, Controls, System.
+press up
+wait 200
+press confirm
+wait 300
+screenshot 02-settings-reader.png
+press confirm
+wait 300
+screenshot 02-settings-controls.png
+press confirm
+wait 300
+screenshot 02-settings-system.png
+press back
+wait 800
+screenshot 02-shelf-from-settings.png
+
+tap 40 28
+wait 300
+screenshot 02-history.png
+press confirm
+wait 300
+screenshot 02-device.png
+press confirm
+wait 300
+screenshot 02-files.png
+press down
+wait 200
+press confirm
+wait 500
+screenshot 02-sd-root.png
+press confirm
+wait 400
+screenshot 02-books.png
+press confirm
+wait 1200
+screenshot 02-reader.png
+press right
+wait 700
+screenshot 02-reader-page2.png
+press right
+wait 700
+screenshot 02-reader-page3.png
+press back
+wait 800
+screenshot 02-shelf-after.png
+quit

@@ -1,0 +1,32 @@
+# The reader head band names the chapter from the book's TOC instead of
+# CHAPTER N. One page per chapter, so each Right lands in the next chapter.
+wait 2000
+screenshot ct-home.png
+press confirm
+wait 1500
+screenshot ct-ch1.png
+press right
+wait 700
+screenshot ct-ch2.png
+press right
+wait 700
+screenshot ct-ch3.png
+press right
+wait 700
+screenshot ct-ch4.png
+press right
+wait 700
+screenshot ct-ch5.png
+press right
+wait 700
+screenshot ct-ch6.png
+press right
+wait 700
+screenshot ct-ch7.png
+press right
+wait 700
+screenshot ct-ch8.png
+press right
+wait 700
+screenshot ct-ch9.png
+quit

@@ -1,0 +1,27 @@
+# Goal seeded, reader font 18. The footer stays one rule and the status line.
+# Same Files path as 02: History, Device, Files, Down to the SD card, Books.
+
+screenshot 12-shelf.png
+
+tap 40 28
+wait 300
+press confirm
+wait 300
+press confirm
+wait 300
+press down
+wait 200
+press confirm
+wait 500
+press confirm
+wait 400
+press confirm
+wait 1200
+screenshot 12-reader.png
+press right
+wait 700
+screenshot 12-reader-page2.png
+press right
+wait 700
+screenshot 12-reader-page3.png
+quit
